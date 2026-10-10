@@ -1,20 +1,20 @@
 import React from 'react';
-import { KohlerProduct, DesignTheme, SpaceDetails } from '../types';
+import { FixtureProduct, DesignTheme, SpaceDetails } from '../types';
 import { getReplacementOptions } from '../services/optimizer';
-import { KohlerProductImage } from './KohlerProductImage';
+import { ProductImage } from './ProductImage';
 import { X, ArrowRight } from 'lucide-react';
 
-interface ProductModalProps {
+interface BathroomModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentProduct: KohlerProduct | null;
+  currentProduct: FixtureProduct | null;
   theme: DesignTheme;
   budgetMax: number;
   space: SpaceDetails;
-  onSelectReplacement: (product: KohlerProduct) => void;
+  onSelectReplacement: (product: FixtureProduct) => void;
 }
 
-export const ProductReplacementModal: React.FC<ProductModalProps> = ({
+export const ProductReplacementModal: React.FC<BathroomModalProps> = ({
   isOpen,
   onClose,
   currentProduct,
@@ -57,7 +57,7 @@ export const ProductReplacementModal: React.FC<ProductModalProps> = ({
         {/* Current Active Item Banner */}
         <div className="p-4 mx-6 my-4 bg-white/5 border border-white/10 rounded-xl flex items-center space-x-4">
           <div className="w-16 h-16 bg-white rounded-lg p-1.5 flex-shrink-0 flex items-center justify-center overflow-hidden border border-neutral-100">
-            <KohlerProductImage
+            <ProductImage
               src={currentProduct.image}
               alt={currentProduct.name}
               sku={currentProduct.sku}
@@ -75,9 +75,9 @@ export const ProductReplacementModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Candidate Replacements from Authentic Kohler Catalogue */}
+        {/* Candidate Replacements from Authentic bathroom Catalogue */}
         <div className="flex-1 overflow-y-auto px-6 space-y-3 pb-6">
-          <p className="text-xs text-white/60 font-medium">Compatible authentic KOHLER options:</p>
+          <p className="text-xs text-white/60 font-medium">Compatible bathroom fixtures:</p>
 
           {replacements.length === 0 ? (
             <p className="text-sm text-white/40 py-8 text-center">No alternative models currently in catalogue for this category.</p>
@@ -96,7 +96,7 @@ export const ProductReplacementModal: React.FC<ProductModalProps> = ({
                   className="group cursor-pointer p-3.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/20 rounded-xl flex items-center space-x-4 transition-all"
                 >
                   <div className="w-16 h-16 bg-white rounded-lg p-1.5 flex-shrink-0 flex items-center justify-center overflow-hidden border border-neutral-100">
-                    <KohlerProductImage
+                    <ProductImage
                       src={prod.image}
                       alt={prod.name}
                       sku={prod.sku}

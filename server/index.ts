@@ -2,15 +2,15 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { optimizeBathroomDesign } from '../src/services/optimizer';
-import { KOHLER_THEMES, BUDGET_TIERS, KOHLER_CATALOGUE } from '../src/data/kohlerCatalogue';
-import type { DesignTheme, SpaceDetails, BudgetRange, KohlerProduct } from '../src/types';
+import { DESIGN_THEMES, BUDGET_TIERS, PRODUCT_CATALOGUE } from '../src/data/productCatalogue';
+import type { DesignTheme, SpaceDetails, BudgetRange, FixtureProduct } from '../src/types';
 
 const app = express();
 const port = Number(process.env.PORT || 3001);
 const openRouterApiKey = process.env.OPENROUTER_API_KEY;
 const openRouterModel = process.env.OPENROUTER_MODEL || 'openai/gpt-4o-mini';
 const appUrl = process.env.APP_URL || 'http://localhost:5137';
-const appTitle = process.env.OPENROUTER_APP_TITLE || 'KOHLER AI Bathroom Designer';
+const appTitle = process.env.OPENROUTER_APP_TITLE || 'Bathroom Designer';
 const openRouterCompletionUrl = 'https://openrouter.ai/api/v1/chat/completions';
 const openRouterTimeoutMs = 30_000;
 
@@ -18,7 +18,7 @@ app.use(cors());
 app.use(express.json());
 
 const sanitizeTheme = (theme: string): DesignTheme => {
-  return theme in KOHLER_THEMES ? (theme as DesignTheme) : 'japanese_zen';
+  return theme in DESIGN_THEMES ? (theme as DesignTheme) : 'japanese_zen';
 };
 
 const parseBudget = (budget: number | undefined): BudgetRange => {
@@ -35,7 +35,39 @@ const parseDimension = (value: unknown, fallback: number, min: number, max: numb
   return Math.min(max, Math.max(min, parsed));
 };
 
-const calculateMatchScore = (product: KohlerProduct, theme: DesignTheme, budgetMax: number, space: SpaceDetails) => {
+port 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { optimizeBathroomDesign } from '../src/services/optimizer';
+import { DESIGN_THEMES, BUDGET_TIERS, PRODUCT_CATALOGUE } from '../src/data/productCatalogue';
+import type { DesignTheme, SpaceDetails, BudgetRange, FixtureProduct } from '../src/types';
+
+const app = express();
+const port = Number(process.env.PORT || 3001);
+const openRouterApiKey = process.env.OPENROUTER_API_KEY;
+const openRouterModel = process.env.OPENROUTER_MODEL || 'openai/gpt-4o-mini';
+const appUrl = process.env.APP_URL || 'http://localhost:5137';
+const appTitle = process.env.OPENROUTER_APP_TITLE || 'Bathroom Designer';
+const openRouterCompletionUrl = 'https://openrouter.ai/api/v1/chat/completions';
+const openRouterTimeoutMs = 30_000;
+
+app.use(cors());
+app.use(express.json());
+
+const sanitizeTheme = (theme: string): DesignTheme => {
+  return theme in DESIGN_THEMES ? (theme as DesignTheme) : 'japanese_zen';
+};
+
+const parseBudget = (budget: number | undefined): BudgetRange => {
+  if (typeof budget === 'number' && Number.isFinite(budget)) {
+    const tier = BUDGET_TIERS.find((item) => item.min <= budget && item.max >= budget);
+    if (tier) return tier;
+  }
+  return BUDGET_TIERS[1];
+};
+
+
+const calculateMatchScore = (product: FixtureProduct, theme: DesignTheme, budgetMax: number, space: SpaceDetails) => {
   let score = 0;
   if (product.styles.includes(theme)) score += 35;
   if (product.styles[0] === theme) score += 10;
@@ -130,7 +162,7 @@ Do not use a preamble or closing sentence.`
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    service: 'kohler-ai-assistant',
+    service: 'bathroom-design-assistant',
     openRouterConfigured: Boolean(openRouterApiKey),
     model: openRouterApiKey ? openRouterModel : undefined,
     timestamp: new Date().toISOString()
@@ -163,7 +195,7 @@ app.post('/api/recommendations', async (req, res) => {
       includeBathtub: Boolean(includeBathtub ?? cleanedBudget.max >= 10000)
     });
 
-    const productMatches = KOHLER_CATALOGUE.filter((product) => {
+    const productMatches = PRODUCT_CATALOGUE.filter((product) => {
       if (!product.isBathroomOnly) return false;
       const text = [product.name, product.description ?? '', product.material, ...product.features].join(' ').toLowerCase();
       const keywords = (preferences ?? '').toString().toLowerCase();
@@ -200,7 +232,7 @@ app.post('/api/recommendations', async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Kohler recommendation API running on http://localhost:${port}`);
+  console.log(`Bathroom recommendation API running on http://localhost:${port}`);
   if (openRouterApiKey) {
     console.log(`OpenRouter enabled with model ${openRouterModel}`);
   } else {

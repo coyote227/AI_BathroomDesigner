@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { SpaceDetails, DesignTheme, BudgetRange, DesignPlan, KohlerProduct } from './types';
-import { BUDGET_TIERS } from './data/kohlerCatalogue';
+import { SpaceDetails, DesignTheme, BudgetRange, DesignPlan, FixtureProduct } from './types';
+import { BUDGET_TIERS } from './data/productCatalogue';
 import { optimizeBathroomDesign } from './services/optimizer';
 import { GeneratorForm } from './components/GeneratorForm';
 import { DesignOverview } from './components/DesignOverview';
@@ -34,8 +34,8 @@ export function App() {
     });
   });
 
-  // Modal State for Product Customization / Replacement
-  const [replacingProduct, setReplacingProduct] = useState<KohlerProduct | null>(null);
+  // Modal State for Bathroom Customization / Replacement
+  const [replacingProduct, setReplacingProduct] = useState<FixtureProduct | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
@@ -95,8 +95,8 @@ export function App() {
     void requestDesignPlan(newSpace, newBudget, newTheme, 'configurator3d');
   };
 
-  // Individual Product Replacement
-  const handleSelectReplacement = (newProduct: KohlerProduct) => {
+  // Individual Bathroom Replacement
+  const handleSelectReplacement = (newProduct: FixtureProduct) => {
     if (!replacingProduct) return;
 
     setDesignPlan(prev => {
@@ -160,7 +160,7 @@ export function App() {
                   onClick={() => setCurrentView('landing')}
                   className="font-serif-luxury text-2xl font-black tracking-widest text-black uppercase"
                 >
-                  KOHLER
+                  BATHROOM
                 </button>
                 <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-neutral-600">
                   <button
@@ -212,11 +212,11 @@ export function App() {
             <main className="flex-1">
               {/* Hero Banner with Form Card Overlay (Exact Match of Reference Image 1 Left Side) */}
               <div className="relative min-h-[calc(100vh-5rem)] flex items-center">
-                {/* Hero Background Image with Subtle Kohler Luxury Bathroom */}
+                {/* Hero Background Image with Subtle luxury bathroom */}
                 <div className="absolute inset-0 z-0">
                   <img
                     src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=2000&q=85"
-                    alt="KOHLER Luxury Bathroom"
+                    alt="Luxury bathroom"
                     className="w-full h-full object-cover object-center brightness-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
@@ -226,7 +226,7 @@ export function App() {
                   {/* Left Column: Hero Title & Badges */}
                   <div className="lg:col-span-6 text-white space-y-6">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-sans leading-[1.1]">
-                      KOHLER AI <br />
+                      Bathroom <br />
                       <span className="text-neutral-200 font-light">Bathroom Designer</span> <br />
                       & Planner
                     </h1>
@@ -242,7 +242,7 @@ export function App() {
                       </div>
                       <div className="flex items-center space-x-3 bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-white/10">
                         <ShieldCheck className="w-5 h-5 text-[#c89d6c]" />
-                        <span className="text-xs font-medium text-white/90">Real KOHLER products</span>
+                        <span className="text-xs font-medium text-white/90">Bathroom fixtures</span>
                       </div>
                       <div className="flex items-center space-x-3 bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-white/10">
                         <Box className="w-5 h-5 text-[#c89d6c]" />
@@ -332,7 +332,7 @@ export function App() {
         </div>
       )}
 
-      {/* Global Product Customization / Replacement Modal */}
+      {/* Global Bathroom Customization / Replacement Modal */}
       <ProductReplacementModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

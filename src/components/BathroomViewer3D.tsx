@@ -1,14 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { DesignPlan, KohlerProduct } from '../types';
-import { Kohler3DModelFactory } from '../utils/modelFactory';
+import { DesignPlan, FixtureProduct } from '../types';
+import { Fixture3DModelFactory } from '../utils/modelFactory';
 
 interface ViewerProps {
   plan: DesignPlan;
   is2DView: boolean;
   tilePattern?: string;
-  onSelectProduct: (product: KohlerProduct) => void;
+  onSelectProduct: (product: FixtureProduct) => void;
 }
 
 export const BathroomViewer3D: React.FC<ViewerProps> = ({
@@ -163,20 +163,20 @@ export const BathroomViewer3D: React.FC<ViewerProps> = ({
     const vanityDepth = products.vanity.dimensions.depth / 1000;
     const vanityX = clamp(-roomLength * 0.24, -roomLength / 2 + 0.55, roomLength / 2 - 0.55);
     const vanityZ = backWallZ + vanityDepth / 2 + 0.08;
-    const toiletModel = Kohler3DModelFactory.createToilet(products.toilet);
+    const toiletModel = Fixture3DModelFactory.createToilet(products.toilet);
     toiletModel.scale.setScalar(toiletScale);
     const fixtures: Array<[THREE.Group, THREE.Vector3]> = [
       [toiletModel, new THREE.Vector3(toiletX, 0, toiletZ)],
-      [Kohler3DModelFactory.createVanity(products.vanity), new THREE.Vector3(vanityX, 0, vanityZ)],
-      [Kohler3DModelFactory.createFaucet(products.faucet), new THREE.Vector3(vanityX, 1.05, vanityZ)],
-      [Kohler3DModelFactory.createMirror(products.mirror), new THREE.Vector3(vanityX, clamp(roomHeight * 0.7, 1.35, 1.8), backWallZ + 0.04)],
+      [Fixture3DModelFactory.createVanity(products.vanity), new THREE.Vector3(vanityX, 0, vanityZ)],
+      [Fixture3DModelFactory.createFaucet(products.faucet), new THREE.Vector3(vanityX, 1.05, vanityZ)],
+      [Fixture3DModelFactory.createMirror(products.mirror), new THREE.Vector3(vanityX, clamp(roomHeight * 0.7, 1.35, 1.8), backWallZ + 0.04)],
     ];
-    const shower = Kohler3DModelFactory.createShower(products.shower);
+    const shower = Fixture3DModelFactory.createShower(products.shower);
     shower.scale.setScalar(clamp((roomHeight - 0.12) / 2.1, 0.72, 1));
       shower.rotation.y = -Math.PI / 2;
     fixtures.push([shower, new THREE.Vector3(roomLength / 2 - 0.08, 0, roomWidth * 0.18)]);
     if (products.bathtub) {
-      const tub = Kohler3DModelFactory.createBathtub(products.bathtub);
+      const tub = Fixture3DModelFactory.createBathtub(products.bathtub);
       const tubWidth = products.bathtub.dimensions.width / 1000;
       const tubScale = clamp((roomLength * 0.45) / tubWidth, 0.7, 1);
       const tubDepth = (products.bathtub.dimensions.depth / 1000) * tubScale;
@@ -191,7 +191,7 @@ export const BathroomViewer3D: React.FC<ViewerProps> = ({
         : product.id === 'KOH_ACC_001'
           ? new THREE.Vector3(vanityX, 0, vanityZ + 0.42)
           : new THREE.Vector3(roomLength / 2 - 0.18, roomHeight * 0.58, backWallZ + 0.08);
-      fixtures.push([Kohler3DModelFactory.createAccessory(product), accessoryPosition]);
+      fixtures.push([Fixture3DModelFactory.createAccessory(product), accessoryPosition]);
     });
     fixtures.forEach(([fixture, position]) => {
       fixture.position.copy(position);

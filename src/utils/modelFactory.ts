@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { KohlerProduct } from '../types';
+import { FixtureProduct } from '../types';
 
 /**
- * Creates high-fidelity Three.js 3D fixtures accurately proportioned from Kohler catalogue specifications.
- * Each product has exact dimensions, finishes, and detailing.
+ * Creates high-fidelity Three.js 3D fixtures accurately proportioned from product catalogue specifications.
+ * Each fixture has exact dimensions, finishes, and detailing.
  */
-export class Kohler3DModelFactory {
+export class Fixture3DModelFactory {
   // -----------------------------------------------------------------
   // TOILET (Veil Smart Toilet / Modern Wall-Hung / Stately)
   // -----------------------------------------------------------------
-  static createToilet(product: KohlerProduct): THREE.Group {
+  static createToilet(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `TOILET_${product.id}`;
 
@@ -94,7 +94,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // VANITY & INTEGRATED COUNTERTOP
   // -----------------------------------------------------------------
-  static createVanity(product: KohlerProduct): THREE.Group {
+  static createVanity(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `VANITY_${product.id}`;
 
@@ -173,7 +173,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // FAUCET (Parallel / Purist / Artifacts)
   // -----------------------------------------------------------------
-  static createFaucet(product: KohlerProduct): THREE.Group {
+  static createFaucet(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `FAUCET_${product.id}`;
 
@@ -222,7 +222,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // SHOWER (Statement Katalyst Rain Shower & Glass Enclosure)
   // -----------------------------------------------------------------
-  static createShower(product: KohlerProduct): THREE.Group {
+  static createShower(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `SHOWER_${product.id}`;
 
@@ -292,7 +292,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // BATHTUB (Freestanding Ciel Oval / Vintage Soaking Bath)
   // -----------------------------------------------------------------
-  static createBathtub(product: KohlerProduct): THREE.Group {
+  static createBathtub(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `BATHTUB_${product.id}`;
 
@@ -336,7 +336,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // MIRROR (Illuminate Circular Halo / Verdera Rectangular)
   // -----------------------------------------------------------------
-  static createMirror(product: KohlerProduct): THREE.Group {
+  static createMirror(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `MIRROR_${product.id}`;
 
@@ -397,7 +397,7 @@ export class Kohler3DModelFactory {
   // -----------------------------------------------------------------
   // ACCESSORIES (Mat, Recessed Niche, Planter)
   // -----------------------------------------------------------------
-  static createAccessory(product: KohlerProduct): THREE.Group {
+  static createAccessory(product: FixtureProduct): THREE.Group {
     const group = new THREE.Group();
     group.name = `ACC_${product.id}`;
 

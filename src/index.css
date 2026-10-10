@@ -3,9 +3,9 @@
 @import "tailwindcss";
 
 :root {
-  --kohler-black: #0c0d0e;
-  --kohler-gold: #c89d6c;
-  --kohler-accent: #000000;
+  --bathroom-black: #0c0d0e;
+  --bathroom-gold: #c89d6c;
+  --bathroom-accent: #000000;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
 }
@@ -41,7 +41,7 @@ body {
   font-family: var(--font-serif);
 }
 
-.kohler-card-shadow {
+.bathroom-card-shadow {
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04);
 }
 

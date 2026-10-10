@@ -1,11 +1,11 @@
-import { KohlerProduct, ThemeConfig } from '../types';
+import { FixtureProduct, ThemeConfig } from '../types';
 
-export const KOHLER_THEMES: Record<string, ThemeConfig> = {
+export const DESIGN_THEMES: Record<string, ThemeConfig> = {
   japanese_zen: {
     id: 'japanese_zen',
     name: 'Japanese Zen',
     tagline: 'Wabi-sabi elegance, earthy textures and tranquil bathing rituals',
-    description: 'A serene Japanese Zen-inspired bathroom featuring natural textures, clean lines, and a balanced, calming palette using authentic KOHLER products.',
+    description: 'A serene Japanese Zen-inspired bathroom featuring natural textures, clean lines, and a balanced, calming palette using authentic bathroom fixtures.',
     colours: ['Natural Oak', 'Warm Sand', 'Charcoal Slate', 'Soft Off-White', 'Muted Stone'],
     materials: ['Natural Wood', 'Honed Basalt', 'Textured Ceramic', 'Rice Paper Matte', 'Smoked Glass'],
     finishes: ['Matte Black', 'Brushed Bronze', 'Raw Teak', 'Honed Stone'],
@@ -50,7 +50,7 @@ export const KOHLER_THEMES: Record<string, ThemeConfig> = {
     id: 'contemporary',
     name: 'Contemporary',
     tagline: 'Bold contrast, tactile finishes and modern technology',
-    description: 'An energetic blend of tactile organic textures and high-tech intelligent KOHLER fixtures crafted for modern urban living.',
+    description: 'An energetic blend of tactile organic textures and high-tech intelligent bathroom fixtures crafted for modern urban living.',
     colours: ['Mid-Tone Grey', 'Deep Charcoal', 'Warm White', 'Smoked Bronze'],
     materials: ['Engineered Stone', 'Brushed Aluminum', 'Fluted Glass', 'Matte Ceramic'],
     finishes: ['Titanium', 'Brushed Modern Brass', 'Matte Black', 'Brushed Stainless'],
@@ -63,9 +63,9 @@ export const KOHLER_THEMES: Record<string, ThemeConfig> = {
   }
 };
 
-export const KOHLER_CATALOGUE: KohlerProduct[] = [
+export const PRODUCT_CATALOGUE: FixtureProduct[] = [
   // -------------------------------------------------------------
-  // TOILETS & SMART TOILETS (Bathroom Only, Real Kohler Products)
+  // Toilets and smart toilets
   // -------------------------------------------------------------
   {
     id: 'KOH_TOILET_001',
@@ -80,7 +80,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'White',
     styles: ['japanese_zen', 'minimalist_modern', 'contemporary'],
     features: ['Integrated bidet', 'Heated seat', 'Hands-free opening/closing', 'UV self-cleaning wand', 'Warm air dryer', 'LED nightlight'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_intelligent-toilets_veil?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_intelligent-toilets_veil?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Veil represents the pinnacle of balanced minimalism and integrated intelligent hygiene.'
   },
@@ -97,9 +97,9 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Black / White',
     styles: ['contemporary', 'minimalist_modern'],
     features: ['Built-in Alexa audio', 'Dynamic interactive ambient lighting', 'Personalized cleansing presets', 'Auto deodorizer', 'Automatic stainless lid'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_intelligent-toilets_numi?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_intelligent-toilets_numi?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
-    description: 'KOHLER’s most advanced smart toilet with customizable surround lighting and audio experience.'
+    description: 'An advanced smart toilet with customizable surround lighting and audio experience.'
   },
   {
     id: 'KOH_TOILET_003',
@@ -114,7 +114,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Warm Biscuit',
     styles: ['japanese_zen', 'classic_luxury'],
     features: ['AquaPiston® flush canister', 'Comfort Height seating', 'Low-profile seamless tank', 'Quiet-Close lid'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa84976_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa84976_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Low-profile silhouette and seamless one-piece easy-clean styling with gentle curvature.'
   },
@@ -131,7 +131,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'White',
     styles: ['classic_luxury'],
     features: ['Architectural crown molding detailing', 'Class Five® flushing power', 'WaterSense certified'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa46039_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa46039_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Architectural stepped detailing inspired by classic estate traditions.'
   },
@@ -148,7 +148,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'White',
     styles: ['minimalist_modern', 'contemporary'],
     features: ['Wall-hung space saving design', 'Concealed in-wall tank carrier compatible', 'Fully skirted trapway'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa63901_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa63901_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Ultra-compact wall-hung design liberating maximum floor area in streamlined bathrooms.'
   },
@@ -169,7 +169,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Natural Oak',
     styles: ['japanese_zen', 'minimalist_modern'],
     features: ['Floating wall-hung architecture', 'Slow-close deep drawers', 'Integrated undermount basin cutout', 'Moisture-resistant lacquer'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_vanities_jute?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_vanities_jute?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Floating vanity providing airy negative space, warm organic grain, and tranquil horizontal proportion.'
   },
@@ -186,7 +186,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Charcoal Grey',
     styles: ['contemporary', 'minimalist_modern'],
     features: ['Full-width push-to-open dual drawers', 'Concealed power outlet strip', 'Seamless solid-surface trough sink'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_vanities_jacquard?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_vanities_jacquard?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Architectural minimalism engineered with seamless monolithic surfaces and discrete utility storage.'
   },
@@ -203,7 +203,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Crisp White / Brass',
     styles: ['classic_luxury'],
     features: ['Authentic 3cm Italian Carrara marble countertop', 'Dual undermount vitreous china basins', 'Beveled panel doors', 'Soft-close hardware'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_vanities_damask?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_vanities_damask?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Timeless furniture-grade vanity with rich beveled woodwork and authentic marble top.'
   },
@@ -220,7 +220,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Black & White',
     styles: ['minimalist_modern', 'contemporary', 'japanese_zen'],
     features: ['Slimline footprint ideal for compact spaces', 'Towel rail shelf integration', 'Vessel faucet deck'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa46747_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa46747_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Slender architectural silhouette crafted for powder rooms and efficient urban spaces.'
   },
@@ -240,8 +240,8 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     finish: 'Matte Black',
     colour: 'Matte Black',
     styles: ['japanese_zen', 'minimalist_modern', 'contemporary'],
-    features: ['Ceramic disc valve guaranteed for life', 'KOHLER scratch-resistant finish', 'Smooth proportional joystick control'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_bathroom-faucets_parallel?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    features: ['Ceramic disc valve guaranteed for life', 'Scratch-resistant finish', 'Smooth proportional joystick control'],
+    image: 'is/image/PAWEB/category_bathroom-faucets_parallel?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Precise geometric lines and circular balance, providing fluid movement and water delivery.'
   },
@@ -258,7 +258,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Brushed Brass',
     styles: ['japanese_zen', 'classic_luxury', 'contemporary'],
     features: ['Wall-mount installation frees counter space', 'Cross handles with laminar flow', '9-inch spout reach'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_bathroom-faucets_purist?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_bathroom-faucets_purist?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'A benchmark in purism. Wall-mounted architectural presence in rich brushed brass.'
   },
@@ -275,7 +275,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'French Gold',
     styles: ['classic_luxury'],
     features: ['Vintage Edwardian heritage spout', 'Lever handles with ceramic detailing', 'Solid brass waterways'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_bathroom-faucets_artifacts?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_bathroom-faucets_artifacts?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Heirloom elegance drawing on early 20th-century American luxury aesthetic.'
   },
@@ -292,7 +292,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Titanium',
     styles: ['minimalist_modern', 'contemporary'],
     features: ['Tall vessel clearance', 'Ultra-refined slender side joystick', 'Laminar airless stream'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_bathroom-faucets_composed?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_bathroom-faucets_composed?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Stripped of every extraneous component, Composed focuses strictly on visual refinement.'
   },
@@ -313,7 +313,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Matte Black',
     styles: ['japanese_zen', 'minimalist_modern', 'contemporary'],
     features: ['Katalyst air-induction tech for luxurious warm deluge', 'Integrated diverter valve', 'Multifunction handshower on magnetic dock'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_showering_rainhead?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_showering_rainhead?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Sublime downpour sensory experience with deep matte black architectural geometry.'
   },
@@ -330,7 +330,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Brushed Brass',
     styles: ['classic_luxury', 'contemporary'],
     features: ['Thermostatic trim for exact water temp', '12" overhead rain canopy', 'Easy retrofit column installation'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa83856_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa83856_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Gleaming brushed gold thermostatic pillar delivering spa-grade hydrotherapy.'
   },
@@ -347,7 +347,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Clear / Matte Black',
     styles: ['minimalist_modern', 'japanese_zen', 'contemporary'],
     features: ['CleanCoat barrier prevents water stains', 'Dual bypass smooth roller carriage', 'Zero threshold walk-in accessibility'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_shower-doors_levity?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_shower-doors_levity?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Crystal-clear frameless glass providing uninterrupted visual space and seamless entry.'
   },
@@ -368,7 +368,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'White',
     styles: ['japanese_zen', 'minimalist_modern', 'contemporary'],
     features: ['Ergonomic lumbar support at both ends', 'Deep soaking 17-inch water depth', 'Slotted toe-tap overflow', 'Retains heat 40% longer'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_bathing_freestanding?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_bathing_freestanding?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Sculptural organic silhouette reflecting Japanese ofuro bathing mindfulness.'
   },
@@ -380,12 +380,12 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     category: 'bathtub',
     price: 4800,
     dimensions: { width: 1820, depth: 880, height: 650 },
-    material: 'KOHLER Enameled Cast Iron',
+    material: 'Enameled Cast Iron',
     finish: 'Vibrant French Gold Feet & Biscuit Shell',
     colour: 'Biscuit & Gold',
     styles: ['classic_luxury'],
     features: ['Ultra-durable enameled cast iron', 'Intricate ball-and-claw feet', 'Deep historical indulgence'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa42426_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa42426_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'The monumental centerpiece of classic luxury, forged in heavyweight enameled iron.'
   },
@@ -406,7 +406,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Warm Light Halo',
     styles: ['japanese_zen', 'minimalist_modern', 'contemporary'],
     features: ['Indirect edge lighting creates floating halo effect', 'Integrated defogger heating pad', 'Touchless dimming sensor', 'CRI 90+ accurate colour rendering'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/category_mirrors_lighted?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/category_mirrors_lighted?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'A circular sun motif radiating warm perimeter light, transforming bathroom walls into calming art.'
   },
@@ -423,7 +423,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Brushed Aluminum',
     styles: ['contemporary', 'minimalist_modern'],
     features: ['Integrated microphone & speaker system', 'Adjustable color temp 2700K - 6500K', 'Motion-activated nightlight'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa84218_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa84218_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Crisp rectangular profile offering shadow-free task illumination and voice-activated control.'
   },
@@ -440,18 +440,18 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     colour: 'Gilded Gold',
     styles: ['classic_luxury'],
     features: ['Hand-applied gold leaf finish', 'Deep profile stepped architectural frame', 'Moisture-sealed backing'],
-    image: 'https://kohler.scene7.com/is/image/PAWEB/zaa63901_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
+    image: 'is/image/PAWEB/zaa63901_rgb?wid=600&hei=600&fmt=pjpeg&qlt=80,1',
     isBathroomOnly: true,
     description: 'Hand-detailed gilded frame with beveled reflection reflecting old-world prestige.'
   },
 
   // -------------------------------------------------------------
-  // TILES (Real Kohler Surface Collections - Physically Rendered)
+  // Tiles
   // -------------------------------------------------------------
   {
     id: 'KOH_TILE_001',
     sku: 'K-TILE-103',
-    name: 'KOHLER Stone Look Large-Format Honed Porcelain Tile',
+    name: 'Stone Look Large-Format Honed Porcelain Tile',
     series: 'Natural Stone Collection',
     category: 'tile',
     price: 350, // per 5m2 package ($70/m2)
@@ -468,7 +468,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
   {
     id: 'KOH_TILE_002',
     sku: 'K-TILE-205',
-    name: 'KOHLER Carrara Venato Polished Marble Porcelain Slab',
+    name: 'Carrara Venato Polished Marble Porcelain Slab',
     series: 'Noble Marble Series',
     category: 'tile',
     price: 490,
@@ -485,7 +485,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
   {
     id: 'KOH_TILE_003',
     sku: 'K-TILE-310',
-    name: 'KOHLER Architectural Concrete Matte Grey Tile',
+    name: 'Architectural Concrete Matte Grey Tile',
     series: 'Metro Loft',
     category: 'tile',
     price: 290,
@@ -502,7 +502,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
   {
     id: 'KOH_TILE_004',
     sku: 'K-TILE-412',
-    name: 'KOHLER Fluted Basalt Textured Ceramic Feature Tile',
+    name: 'Fluted Basalt Textured Ceramic Feature Tile',
     series: 'Artisan Tactile',
     category: 'tile',
     price: 420,
@@ -524,7 +524,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     id: 'KOH_ACC_001',
     sku: 'K-ACC-MAT-ZEN',
     name: 'Woven Natural Jute & Linen Spa Bath Mat',
-    series: 'Kohler Living',
+    series: 'Living',
     category: 'accessory',
     price: 85,
     dimensions: { width: 900, depth: 600, height: 20 },
@@ -558,7 +558,7 @@ export const KOHLER_CATALOGUE: KohlerProduct[] = [
     id: 'KOH_ACC_003',
     sku: 'K-ACC-NICHE',
     name: 'Illuminated Recessed Wall Niche with Amber Glow',
-    series: 'Kohler Architectural',
+    series: 'Architectural',
     category: 'accessory',
     price: 240,
     dimensions: { width: 600, depth: 120, height: 350 },

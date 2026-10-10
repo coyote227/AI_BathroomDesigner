@@ -1,7 +1,7 @@
 import React from 'react';
 import { getProductSVG } from '../utils/productSVGs';
 
-interface KohlerProductImageProps {
+interface ProductImageProps {
   src: string;
   alt: string;
   sku: string;
@@ -9,7 +9,7 @@ interface KohlerProductImageProps {
   className?: string;
 }
 
-export const KohlerProductImage: React.FC<KohlerProductImageProps> = ({
+export const ProductImage: React.FC<ProductImageProps> = ({
   src: _src,
   alt,
   sku,

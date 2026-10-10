@@ -1,5 +1,5 @@
 import { 
-  KohlerProduct, 
+  FixtureProduct, 
   DesignTheme, 
   SpaceDetails, 
   BudgetRange, 
@@ -7,7 +7,7 @@ import {
   SpaceFitReport, 
   DesignPlan 
 } from '../types';
-import { KOHLER_CATALOGUE, KOHLER_THEMES } from '../data/kohlerCatalogue';
+import { PRODUCT_CATALOGUE, DESIGN_THEMES } from '../data/productCatalogue';
 
 interface OptimizationParams {
   space: SpaceDetails;
@@ -22,7 +22,7 @@ interface OptimizationParams {
  * NO LLM/randomness: strictly deterministic based on actual catalogue attributes.
  */
 function calculateProductScore(
-  product: KohlerProduct, 
+  product: FixtureProduct, 
   targetTheme: DesignTheme, 
   targetBudgetMax: number, 
   categoryTargetRatio: number,
@@ -30,7 +30,7 @@ function calculateProductScore(
 ): number {
   let score = 100;
 
-  // 1. Strict bathroom suitability filter (kitchen products get -999999)
+  // 1. Strict bathroom suitability filter (kitchen bathrooms get -999999)
   if (!product.isBathroomOnly) {
     return -999999;
   }
@@ -85,8 +85,8 @@ function selectBestProductForCategory(
   categoryTargetRatio: number,
   space: SpaceDetails,
   excludeIds: string[] = []
-): KohlerProduct {
-  const candidates = KOHLER_CATALOGUE.filter(
+): FixtureProduct {
+  const candidates = PRODUCT_CATALOGUE.filter(
     p => (p.category === category || (category === 'toilet' && p.category === 'smart_toilet')) &&
          !excludeIds.includes(p.id) &&
          p.isBathroomOnly
@@ -94,7 +94,7 @@ function selectBestProductForCategory(
 
   if (candidates.length === 0) {
     // Fallback if strict filter yields none
-    const fallback = KOHLER_CATALOGUE.find(p => p.category === category || (category === 'toilet' && p.category === 'smart_toilet'));
+    const fallback = PRODUCT_CATALOGUE.find(p => p.category === category || (category === 'toilet' && p.category === 'smart_toilet'));
     if (!fallback) throw new Error(`No catalogue product found for category ${category}`);
     return fallback;
   }
@@ -118,10 +118,10 @@ function selectBestProductForCategory(
  */
 function evaluateSpaceFit(
   selection: {
-    toilet: KohlerProduct;
-    vanity: KohlerProduct;
-    shower: KohlerProduct;
-    bathtub?: KohlerProduct;
+    toilet: FixtureProduct;
+    vanity: FixtureProduct;
+    shower: FixtureProduct;
+    bathtub?: FixtureProduct;
   },
   space: SpaceDetails
 ): SpaceFitReport {
@@ -175,13 +175,13 @@ export function optimizeBathroomDesign(params: OptimizationParams): DesignPlan {
   const tile = selectBestProductForCategory('tile', theme, budget.max, 0.08, space);
 
   // Accessories matching the theme
-  const accessories = KOHLER_CATALOGUE.filter(
+  const accessories = PRODUCT_CATALOGUE.filter(
     p => p.category === 'accessory' && (p.styles.includes(theme) || p.styles.includes('japanese_zen'))
   ).slice(0, 2);
 
   // Bathtub optional or if room size is ample (>= 6m2) and budget allows
   const roomAreaSqM = (space.unit === 'ft' ? (space.length * 0.3048) * (space.width * 0.3048) : space.length * space.width);
-  let bathtub: KohlerProduct | undefined = undefined;
+  let bathtub: FixtureProduct | undefined = undefined;
   if (includeBathtub || (roomAreaSqM >= 6.5 && budget.max >= 10000)) {
     bathtub = selectBestProductForCategory('bathtub', theme, budget.max, 0.30, space);
   }
@@ -208,7 +208,7 @@ export function optimizeBathroomDesign(params: OptimizationParams): DesignPlan {
   return {
     id: `PLAN_${Date.now()}`,
     space,
-    theme: KOHLER_THEMES[theme] || KOHLER_THEMES['japanese_zen'],
+    theme: DESIGN_THEMES[theme] || DESIGN_THEMES['japanese_zen'],
     budget,
     products: selection,
     totalCost,
@@ -227,9 +227,9 @@ export function getReplacementOptions(
   theme: DesignTheme,
   budgetMax: number,
   space: SpaceDetails
-): KohlerProduct[] {
+): FixtureProduct[] {
   const isToiletCategory = category === 'toilet' || category === 'smart_toilet';
-  return KOHLER_CATALOGUE
+  return PRODUCT_CATALOGUE
     .filter(p => (p.category === category || (isToiletCategory && (p.category === 'toilet' || p.category === 'smart_toilet'))) && p.id !== currentProductId && p.isBathroomOnly)
     .sort((a, b) => {
       const scoreA = calculateProductScore(a, theme, budgetMax, 0.2, space);

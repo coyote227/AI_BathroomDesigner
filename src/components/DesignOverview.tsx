@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { DesignPlan, KohlerProduct } from '../types';
+import { DesignPlan, FixtureProduct } from '../types';
 import { Download, RefreshCw, Layers, Box } from 'lucide-react';
-import { KohlerProductImage } from './KohlerProductImage';
+import { ProductImage } from './ProductImage';
 import { getProductSVG } from '../utils/productSVGs';
 import { BathroomViewer3D } from './BathroomViewer3D';
 
 interface DesignOverviewProps {
   plan: DesignPlan;
-  onSelectProduct: (product: KohlerProduct) => void;
+  onSelectProduct: (product: FixtureProduct) => void;
   onOpen3DView: () => void;
 }
 
@@ -19,7 +19,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
   const { products, space, theme, totalCost } = plan;
   const [is2DView, setIs2DView] = useState(false);
 
-  const productList: KohlerProduct[] = [
+  const productList: FixtureProduct[] = [
     products.toilet,
     products.vanity,
     products.faucet,
@@ -30,7 +30,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
     ...products.accessories
   ];
 
-  const downloadProductCostList = () => {
+  const downloadBathroomCostList = () => {
     const escapeHtml = (value: string) => value
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -48,7 +48,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
     `).join('');
     const printWindow = window.open('', '_blank', 'noopener,noreferrer,width=900,height=700');
     if (!printWindow) return;
-    printWindow.document.write(`<!doctype html><html><head><title>KOHLER Products and Costs</title><style>
+    printWindow.document.write(`<!doctype html><html><head><title>Bathroom Products and Costs</title><style>
       @page { size: A4; margin: 16mm; }
       * { box-sizing: border-box; }
       body { margin: 0; color: #171717; font-family: Arial, sans-serif; }
@@ -63,7 +63,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
       .cost { font-weight: 700; font-size: 15px; }
       footer { display: flex; justify-content: flex-end; gap: 24px; padding-top: 18px; font-weight: 700; font-size: 16px; }
     </style></head><body>
-      <header><h1>KOHLER PRODUCTS</h1><span>Selected products and costs</span></header>
+      <header><h1>BATHROOM PRODUCTS</h1><span>Selected products and costs</span></header>
       ${productRows}
       <footer><span>Total</span><span>$${totalCost.toLocaleString()} USD</span></footer>
       <script>window.onload = () => { window.focus(); window.print(); };</script>
@@ -236,11 +236,11 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
                 View in Interactive 3D Studio
               </button>
               <button
-                onClick={downloadProductCostList}
+                onClick={downloadBathroomCostList}
                 className="w-full py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-medium rounded-xl transition flex items-center justify-center space-x-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download Product PDF</span>
+                <span>Download Bathroom PDF</span>
               </button>
             </div>
           </div>
@@ -252,7 +252,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-neutral-900">Products in Your Design</h2>
-            <p className="text-xs text-neutral-500">All products are from authentic KOHLER catalogues & 3D Warehouse.</p>
+            <p className="text-xs text-neutral-500">All products are from the catalogue & 3D Warehouse.</p>
           </div>
           <span className="text-xs font-medium px-3 py-1.5 bg-neutral-100 text-neutral-700 rounded-xl border border-neutral-200">
             {productList.length} Authentic Products Selected
@@ -267,7 +267,7 @@ export const DesignOverview: React.FC<DesignOverviewProps> = ({
             >
               <div>
                 <div className="w-full h-40 bg-neutral-50 rounded-xl mb-3 p-3 flex items-center justify-center overflow-hidden border border-neutral-100">
-                  <KohlerProductImage
+                  <ProductImage
                     src={prod.image}
                     alt={prod.name}
                     sku={prod.sku}

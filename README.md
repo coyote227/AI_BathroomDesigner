@@ -1,4 +1,4 @@
-# KOHLER AI Bathroom Designer
+# Bathroom Designer
 
 This conceptual prototype explores bathroom recommendations, catalogue browsing, and interactive 3D planning.
 
@@ -11,7 +11,7 @@ This conceptual prototype explores bathroom recommendations, catalogue browsing,
 ## What It Does
 
 - Accepts bathroom dimensions, budget, and design theme.
-- Selects products from the local KOHLER catalogue.
+- Selects products from the local product catalogue.
 - Checks basic space and fixture compatibility.
 - Builds a procedural Three.js bathroom with fixtures, walls, door, lighting, and tiles.
 - Supports 3D rotation, zoom, pan, and a 2D plan view.
@@ -63,14 +63,14 @@ npm run lint
 
 ### Business & Sustainability Impact — 
 
-- Uses KOHLER catalogue products and encourages decisions based on budget, fit, durability, and design intent.
+- Uses product catalogue products and encourages decisions based on budget, fit, durability, and design intent.
 - Sustainability claims are illustrative and must be verified against official product documentation.
 
 ## Project Structure
 
 ```text
 src/components/   UI, recommendations, configurator, 2D/3D viewer
-src/data/         KOHLER catalogue and themes
+src/data/         product catalogue and themes
 src/services/     Recommendation and replacement logic
 src/types/        Shared TypeScript types
 src/utils/        Procedural Three.js fixtures and product illustrations
@@ -88,4 +88,4 @@ public/           Favicon and interface icons
 
 ## Disclaimer
 
-Prices and product specifications come from the local educational catalogue data and should be confirmed with KOHLER before use. Catalogue names and product content remain subject to KOHLER ownership and review.
+Prices and product specifications come from the local educational catalogue data and should be confirmed before use. Catalogue names and product content remain subject to product ownership and review.

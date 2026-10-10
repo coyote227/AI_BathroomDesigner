@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { DesignPlan, KohlerProduct, DesignTheme, SpaceDetails, BudgetRange } from '../types';
-import { KOHLER_THEMES, BUDGET_TIERS } from '../data/kohlerCatalogue';
+import { DesignPlan, FixtureProduct, DesignTheme, SpaceDetails, BudgetRange } from '../types';
+import { DESIGN_THEMES, BUDGET_TIERS } from '../data/productCatalogue';
 import { BathroomViewer3D } from './BathroomViewer3D';
-import { KohlerProductImage } from './KohlerProductImage';
+import { ProductImage } from './ProductImage';
 import { SafeImage } from './SafeImage';
 import { 
   Box, 
@@ -21,7 +21,7 @@ import {
 interface DarkRoomConfiguratorProps {
   plan: DesignPlan;
   onUpdatePlanParams: (space: SpaceDetails, budget: BudgetRange, theme: DesignTheme, includeBathtub?: boolean) => void;
-  onSelectProductForReplacement: (product: KohlerProduct) => void;
+  onSelectProductForReplacement: (product: FixtureProduct) => void;
   onBackToOverview: () => void;
 }
 
@@ -43,7 +43,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
   // Collapsible state for the left parameters HUD
   const [isLeftHudOpen, setIsLeftHudOpen] = useState(true);
 
-  const productList: KohlerProduct[] = [
+  const productList: FixtureProduct[] = [
     plan.products.toilet,
     plan.products.vanity,
     plan.products.faucet,
@@ -54,7 +54,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
     ...plan.products.accessories
   ];
 
-  const getRenderedRole = (product: KohlerProduct) => {
+  const getRenderedRole = (product: FixtureProduct) => {
     if (product.category === 'tile') return 'Tile surface';
     if (product.category === 'shower') return 'Walk-in shower + glass';
     if (product.category === 'bathtub') return 'Freestanding bathtub';
@@ -85,7 +85,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
         <div className="flex items-center space-x-6">
           <div className="flex items-center space-x-3">
             <span className="font-serif-luxury text-xl font-bold tracking-widest text-white uppercase">
-              KOHLER
+              bathroom
             </span>
             <span className="text-[10px] tracking-widest uppercase text-white/50 border-l border-white/20 pl-3">
               AI BATHROOM DESIGNER
@@ -95,7 +95,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
           {/* Navigation Links */}
           <nav className="hidden md:flex items-center space-x-6 text-xs text-white/70">
             <button className="text-white border-b-2 border-white pb-1 font-medium">Design Studio</button>
-            <button onClick={onBackToOverview} className="hover:text-white transition">Product Specs</button>
+            <button onClick={onBackToOverview} className="hover:text-white transition">Bathroom Specs</button>
           </nav>
         </div>
 
@@ -227,7 +227,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
                   <span>Design Theme</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  {Object.values(KOHLER_THEMES).map((t) => {
+                  {Object.values(DESIGN_THEMES).map((t) => {
                     const isSelected = theme === t.id;
                     return (
                       <div
@@ -273,7 +273,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
 
               <div className="text-[10px] text-white/40 flex items-center justify-center space-x-1 pt-1">
                 <Sparkles className="w-3 h-3 text-[#c89d6c]" />
-                <span>Real KOHLER catalogue • Guaranteed fit</span>
+                <span>Bathroom product catalogue • Guaranteed fit</span>
               </div>
             </div>
           )}
@@ -373,7 +373,7 @@ export const DarkRoomConfigurator: React.FC<DarkRoomConfiguratorProps> = ({
                 className="dark-glass-card hover:border-white/40 cursor-pointer rounded-2xl p-4 flex-shrink-0 w-56 transition-all group relative shadow-lg"
               >
                 <div className="w-full h-20 bg-white rounded-xl p-1.5 mb-2 flex items-center justify-center overflow-hidden border border-neutral-100">
-                  <KohlerProductImage
+                  <ProductImage
                     src={prod.image}
                     alt={prod.name}
                     sku={prod.sku}

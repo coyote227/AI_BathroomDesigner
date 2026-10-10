@@ -1,5 +1,5 @@
 /**
- * Returns a high-resolution crisp SVG vector graphic for each authentic KOHLER product.
+ * Returns a high-resolution crisp SVG vector graphic for each bathroom fixture.
  * These guarantee 100% reliable image display without external 403 HTTP blockages or broken images.
  */
 export function getProductSVG(sku: string, category: string): string {
@@ -48,7 +48,7 @@ export function getProductSVG(sku: string, category: string): string {
             <circle cx="200" cy="135" r="4" fill="#60a5fa"/>
           ` : ''}
         </g>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER VEIL® SERIES</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">Veil® SERIES</text>
       </svg>
     `)}`;
   }
@@ -89,7 +89,7 @@ export function getProductSVG(sku: string, category: string): string {
           <!-- Faucet Spout -->
           <path d="M200,140 L200,105 Q200,95 210,95 L220,95" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER WALL-MOUNT VANITY</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">WALL-MOUNT VANITY</text>
       </svg>
     `)}`;
   }
@@ -122,7 +122,7 @@ export function getProductSVG(sku: string, category: string): string {
           <!-- Minimal Joystick Handle -->
           <rect x="155" y="170" width="10" height="40" rx="4" transform="rotate(-30 155 170)" fill="url(#metalF)" stroke="${color}" stroke-width="1.5"/>
         </g>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER PARALLEL® FAUCET</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">PARALLEL® FAUCET</text>
       </svg>
     `)}`;
   }
@@ -159,7 +159,7 @@ export function getProductSVG(sku: string, category: string): string {
           <!-- Handshower dock -->
           <rect x="180" y="190" width="8" height="50" rx="3" fill="#1e293b"/>
         </g>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER STATEMENT™ RAINHEAD</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">STATEMENT™ RAINHEAD</text>
       </svg>
     `)}`;
   }
@@ -193,7 +193,7 @@ export function getProductSVG(sku: string, category: string): string {
         <circle cx="200" cy="190" r="105" fill="none" stroke="#fef08a" stroke-width="4" opacity="0.9"/>
         <!-- Glass diagonal sheen -->
         <path d="M125,145 Q200,80 275,145" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.6"/>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER ILLUMINATE® MIRROR</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">ILLUMINATE® MIRROR</text>
       </svg>
     `)}`;
   }
@@ -228,7 +228,7 @@ export function getProductSVG(sku: string, category: string): string {
             <circle cx="230" cy="210" r="2" fill="#524a42" opacity="0.3"/>
           `}
         </g>
-        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER ARCHITECTURAL TILE</text>
+        <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">ARCHITECTURAL TILE</text>
       </svg>
     `)}`;
   }
@@ -241,7 +241,7 @@ export function getProductSVG(sku: string, category: string): string {
       <!-- Freestanding Tub Body -->
       <ellipse cx="200" cy="220" rx="130" ry="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
       <ellipse cx="200" cy="216" rx="105" ry="42" fill="#e0f2fe" opacity="0.6" stroke="#93c5fd" stroke-width="1"/>
-      <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">KOHLER CIEL® SOAKING BATH</text>
+      <text x="200" y="375" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">CIEL® SOAKING BATH</text>
     </svg>
   `)}`;
 }

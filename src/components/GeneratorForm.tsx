@@ -1,6 +1,6 @@
 import React from 'react';
 import { SpaceDetails, DesignTheme, BudgetRange } from '../types';
-import { KOHLER_THEMES, BUDGET_TIERS } from '../data/kohlerCatalogue';
+import { DESIGN_THEMES, BUDGET_TIERS } from '../data/productCatalogue';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SafeImage } from './SafeImage';
 
@@ -32,7 +32,7 @@ export const GeneratorForm: React.FC<GeneratorFormProps> = ({
           Tell us about your bathroom
         </h2>
         <p className="text-sm text-neutral-500 mt-1.5 leading-relaxed">
-          Enter your space details and preferences, and we'll create a personalized design using real KOHLER products.
+          Enter your space details and preferences, and we'll create a personalized design using bathroom fixtures.
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export const GeneratorForm: React.FC<GeneratorFormProps> = ({
           Design theme
         </label>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {Object.values(KOHLER_THEMES).map((t) => {
+          {Object.values(DESIGN_THEMES).map((t) => {
             const isSelected = theme === t.id;
             return (
               <div

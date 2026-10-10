@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, ExternalLink } from 'lucide-react';
-import { KOHLER_CATALOGUE, KOHLER_THEMES } from '../data/kohlerCatalogue';
-import { DesignTheme, KohlerProduct } from '../types';
-import { KohlerProductImage } from './KohlerProductImage';
+import { PRODUCT_CATALOGUE, DESIGN_THEMES } from '../data/productCatalogue';
+import { DesignTheme, FixtureProduct } from '../types';
+import { ProductImage } from './ProductImage';
 
 interface CatalogueRecommendationsProps {
-  onSelectProduct: (product: KohlerProduct) => void;
+  onSelectProduct: (product: FixtureProduct) => void;
 }
 
 const categories = ['all', 'toilet', 'smart_toilet', 'vanity', 'faucet', 'shower', 'bathtub', 'mirror', 'tile', 'accessory'];
@@ -18,7 +18,7 @@ export const CatalogueRecommendations: React.FC<CatalogueRecommendationsProps> =
 
   const recommendations = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return KOHLER_CATALOGUE
+    return PRODUCT_CATALOGUE
       .filter(product => category === 'all' || product.category === category)
       .filter(product => theme === 'all' || product.styles.includes(theme))
       .filter(product => product.price <= budget)
@@ -30,10 +30,10 @@ export const CatalogueRecommendations: React.FC<CatalogueRecommendationsProps> =
     <main className="max-w-7xl mx-auto w-full px-6 py-10">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-neutral-200">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-[#a4774e] font-semibold">KOHLER catalogue</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#a4774e] font-semibold">Bathroom product catalogue</p>
           <h1 className="mt-2 text-4xl font-serif-luxury text-neutral-950">Recommendations for your room</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
-            Browse bathroom-only Kohler products matched by category, design language, and budget.
+            Browse bathroom fixtures matched by category, design language, and budget.
           </p>
         </div>
         <div className="text-sm text-neutral-500">{recommendations.length} products match</div>
@@ -61,7 +61,7 @@ export const CatalogueRecommendations: React.FC<CatalogueRecommendationsProps> =
             Design theme
             <select value={theme} onChange={event => setTheme(event.target.value as DesignTheme | 'all')} className="mt-2 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm bg-white">
               <option value="all">All themes</option>
-              {Object.values(KOHLER_THEMES).map(value => <option key={value.id} value={value.id}>{value.name}</option>)}
+              {Object.values(DESIGN_THEMES).map(value => <option key={value.id} value={value.id}>{value.name}</option>)}
             </select>
           </label>
           <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500">
@@ -75,7 +75,7 @@ export const CatalogueRecommendations: React.FC<CatalogueRecommendationsProps> =
           {recommendations.map(product => (
             <article key={product.id} className="bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col">
               <div className="h-52 bg-neutral-50 p-5">
-                <KohlerProductImage src={product.image} alt={product.name} sku={product.sku} category={product.category} className="w-full h-full object-contain" />
+                <ProductImage src={product.image} alt={product.name} sku={product.sku} category={product.category} className="w-full h-full object-contain" />
               </div>
               <div className="p-5 flex-1 flex flex-col">
                 <p className="text-[10px] uppercase tracking-wider text-neutral-400">{product.category.replace('_', ' ')} · {product.sku}</p>

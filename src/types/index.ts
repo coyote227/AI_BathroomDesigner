@@ -21,7 +21,7 @@ export interface ProductDimensions {
   height: number; // in mm
 }
 
-export interface KohlerProduct {
+export interface FixtureProduct {
   id: string;
   sku: string;
   name: string;
@@ -73,14 +73,14 @@ export interface BudgetRange {
 }
 
 export interface OptimizerSelection {
-  toilet: KohlerProduct;
-  vanity: KohlerProduct;
-  faucet: KohlerProduct;
-  shower: KohlerProduct;
-  bathtub?: KohlerProduct;
-  mirror: KohlerProduct;
-  tile: KohlerProduct;
-  accessories: KohlerProduct[];
+  toilet: FixtureProduct;
+  vanity: FixtureProduct;
+  faucet: FixtureProduct;
+  shower: FixtureProduct;
+  bathtub?: FixtureProduct;
+  mirror: FixtureProduct;
+  tile: FixtureProduct;
+  accessories: FixtureProduct[];
 }
 
 export interface SpaceFitReport {

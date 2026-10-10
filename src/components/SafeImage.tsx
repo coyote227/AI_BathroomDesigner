@@ -17,7 +17,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     return (
       <div className={`flex flex-col items-center justify-center bg-neutral-800 text-white/70 p-2 text-center select-none ${className || ''}`}>
         <span className="text-[11px] font-semibold tracking-wider uppercase text-neutral-300">
-          {fallbackText || alt || 'KOHLER'}
+          {fallbackText || alt || 'bathroom'}
         </span>
         <span className="text-[9px] text-neutral-400 font-mono mt-0.5">Design Theme</span>
       </div>
