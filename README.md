@@ -86,6 +86,3 @@ public/           Favicon and interface icons
 - Reset Perspective: restore the default camera
 - Product cards: open replacement options
 
-## Disclaimer
-
-Prices and product specifications come from the local educational catalogue data and should be confirmed before use. Catalogue names and product content remain subject to product ownership and review.
